@@ -1,20 +1,19 @@
+:root {
+    --bg-image: url('https://img.magnific.com/free-photo/abstract-grayscale-layered-wavy-shapes_779267-3587.jpg?semt=ais_hybrid&w=740&q=80');
+}
+
 html {
-    background-color: #0d0d0d;
+    background-color: #2b2b2b;
+    background-image: var(--bg-image);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overflow-x: clip;
 }
 
-body {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-x: clip;
-    -webkit-tap-highlight-color: transparent;
-    animation: pageEntrance 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-body::before {
+html::before {
     content: '';
     position: fixed;
     inset: 0;
@@ -29,20 +28,30 @@ body::before {
     transform: translateZ(0);
 }
 
-body.is-leaving {
-    opacity: 0 !important;
-    transition: opacity 0.22s cubic-bezier(0.4, 0, 1, 1) !important;
-    pointer-events: none;
+*,
+*::before,
+*::after {
+    -webkit-tap-highlight-color: transparent;
 }
 
-@keyframes pageEntrance {
-    0% {
-        opacity: 0;
-    }
+body {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+}
 
-    100% {
-        opacity: 1;
-    }
+body > header,
+body > main,
+body > footer {
+    transition: opacity 0.18s cubic-bezier(0.4, 0, 1, 1);
+}
+
+body.is-leaving > header,
+body.is-leaving > main,
+body.is-leaving > footer {
+    opacity: 0 !important;
+    pointer-events: none;
 }
 
 @keyframes fadeInUp {
@@ -168,15 +177,10 @@ html.js-reveal-ready .reveal-on-scroll.is-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body {
+    body > header,
+    body > main,
+    body > footer {
         opacity: 1 !important;
-        animation: none !important;
-        transform: none !important;
-    }
-
-    body.is-leaving {
-        opacity: 1 !important;
-        transform: none !important;
         transition: none !important;
     }
 

@@ -391,7 +391,6 @@ a {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
 }
 
-/* Footer */
 .about-footer {
     text-align: center;
     padding: 25px 20px calc(25px + env(safe-area-inset-bottom));
@@ -402,7 +401,6 @@ a {
     margin-top: auto;
 }
 
-/* Responsif Mobile */
 @media (max-width: 650px) {
     .profile-showcase-section {
         grid-template-columns: 1fr;

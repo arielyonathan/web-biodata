@@ -294,7 +294,6 @@ a {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
 }
 
-/* Footer */
 .sisfo-footer {
     text-align: center;
     padding: 25px 20px;
@@ -305,7 +304,6 @@ a {
     margin-top: auto;
 }
 
-/* Responsif Mobile */
 @media (max-width: 650px) {
     .nav-links-wrapper {
         flex-direction: column;

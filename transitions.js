@@ -91,7 +91,7 @@
 
                 setTimeout(function () {
                     window.location.href = targetUrl;
-                }, 220);
+                }, 180);
             });
         });
 
@@ -120,7 +120,7 @@
 
                 setTimeout(function () {
                     loginForm.submit();
-                }, 280);
+                }, 200);
             });
         }
 
