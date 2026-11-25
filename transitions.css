@@ -1,122 +1,134 @@
-/* 1. Global Page Entrance & Exit */
+html {
+    background-color: #0d0d0d;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+}
+
 body {
-    animation: pageEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    animation: pageEntrance 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100lvh;
+    z-index: -1;
+    background-image: var(--bg-image);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    transform: translateZ(0);
 }
 
 body.is-leaving {
     opacity: 0 !important;
-    transform: translateY(-8px) scale(0.99) !important;
-    transition: opacity 0.28s ease-out, transform 0.28s ease-out !important;
+    transition: opacity 0.22s cubic-bezier(0.4, 0, 1, 1) !important;
     pointer-events: none;
 }
 
-/* 2. Keyframes Definitions */
 @keyframes pageEntrance {
     0% {
         opacity: 0;
-        transform: translateY(8px);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
 @keyframes fadeInUp {
     0% {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translate3d(0, 16px, 0);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 @keyframes fadeInDown {
     0% {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: translate3d(0, -14px, 0);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 @keyframes fadeInLeft {
     0% {
         opacity: 0;
-        transform: translateX(-24px);
+        transform: translate3d(-16px, 0, 0);
     }
 
     100% {
         opacity: 1;
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 @keyframes fadeInRight {
     0% {
         opacity: 0;
-        transform: translateX(24px);
+        transform: translate3d(16px, 0, 0);
     }
 
     100% {
         opacity: 1;
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 @keyframes scaleIn {
     0% {
         opacity: 0;
-        transform: scale(0.93) translateY(16px);
-    }
-
-    70% {
-        transform: scale(1.01) translateY(-2px);
+        transform: scale(0.96) translate3d(0, 12px, 0);
     }
 
     100% {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: scale(1) translate3d(0, 0, 0);
     }
 }
 
 @keyframes photoPopIn {
     0% {
         opacity: 0;
-        transform: scale(0.85) translateY(20px);
-    }
-
-    60% {
-        transform: scale(1.03) translateY(-4px);
+        transform: scale(0.92) translate3d(0, 14px, 0);
     }
 
     100% {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: scale(1) translate3d(0, 0, 0);
     }
 }
 
 @keyframes gentleFloat {
-
     0%,
     100% {
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 
     50% {
-        transform: translateY(-6px);
+        transform: translate3d(0, -5px, 0);
     }
 }
 
 @keyframes pulseGlow {
-
     0%,
     100% {
         box-shadow: 0 0 15px rgba(255, 255, 255, 0.2), 0 10px 30px rgba(0, 0, 0, 0.7);
@@ -128,7 +140,6 @@ body.is-leaving {
 }
 
 @keyframes nameShimmer {
-
     0%,
     100% {
         text-shadow: 0 0 8px rgba(255, 250, 245, 0.8), 0 0 16px rgba(255, 255, 255, 0.4);
@@ -139,7 +150,23 @@ body.is-leaving {
     }
 }
 
-/* Aksesibilitas bagi pengguna yang mematikan animasi */
+html.js-reveal-ready .reveal-on-scroll {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+html.js-reveal-ready .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
     body {
         opacity: 1 !important;
@@ -148,6 +175,12 @@ body.is-leaving {
     }
 
     body.is-leaving {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    html.js-reveal-ready .reveal-on-scroll {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;

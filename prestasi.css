@@ -20,12 +20,9 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
+    min-height: 100dvh;
 
-    background-image: var(--bg-image);
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
+    background: transparent;
 
     font-family: 'Montserrat', sans-serif;
     font-weight: 400;
@@ -182,23 +179,23 @@ a {
 
 /* Animasi Stagger untuk tiap card */
 .achievement-card:nth-child(1) {
-    animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.40s backwards;
+    animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
 }
 
 .achievement-card:nth-child(2) {
-    animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.52s backwards;
+    animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
 }
 
 .achievement-card:nth-child(3) {
-    animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.64s backwards;
+    animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.36s backwards;
 }
 
 .achievement-card:nth-child(4) {
-    animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.76s backwards;
+    animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.44s backwards;
 }
 
 .achievement-card:nth-child(5) {
-    animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.88s backwards;
+    animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.52s backwards;
 }
 
 .achievement-photo-wrapper {
@@ -434,7 +431,7 @@ a {
 
 .about-footer {
     text-align: center;
-    padding: 25px 20px;
+    padding: 25px 20px calc(25px + env(safe-area-inset-bottom));
     font-size: 14px;
     color: #cbd5e1;
     text-shadow: 0 0 6px black;

@@ -1,23 +1,8 @@
-/**
- * comments.js - Sistem Komentar Online Terintegrasi Supabase Database
- * Khusus Halaman Dashboard Utama.
- * 
- * Fitur:
- * - Menggunakan Supabase JS Client v2 (CDN)
- * - Tabel: 'comments' (id UUID, name, message, created_at)
- * - Pengambilan & pengiriman data murni online (Bukan LocalStorage)
- * - Row Level Security (RLS) compliant
- * - Proteksi XSS (textContent / DOM text escaping)
- * - Indikator Loading & Pesan Kesalahan Koneksi
- * - Mendukung Realtime Update antar perangkat
- */
-
 (function (window) {
     'use strict';
 
     let supabaseClient = null;
 
-    // Helper: Escaping HTML untuk keamanan
     function escapeHtml(str) {
         if (!str) return '';
         return String(str)
@@ -28,7 +13,6 @@
             .replace(/'/g, '&#039;');
     }
 
-    // Helper: Ambil nama pengunjung yang aktif (dari session login atau URL)
     function getActiveUserName() {
         const urlParams = new URLSearchParams(window.location.search);
         const nameFromUrl = urlParams.get('nama');
@@ -44,7 +28,6 @@
         return 'Pengunjung';
     }
 
-    // Helper: Generate Avatar Gradient dari nama
     function getAvatarColor(name) {
         const colors = [
             'linear-gradient(135deg, #3b82f6, #1d4ed8)',
@@ -63,7 +46,6 @@
         return colors[Math.abs(hash) % colors.length];
     }
 
-    // Helper: Format Waktu Supabase ke Standar Indonesia
     function formatCommentDate(dateString) {
         if (!dateString) return '';
         try {
@@ -81,9 +63,7 @@
         }
     }
 
-    // Helper: Dapatkan Kredensial Supabase (dari supabase-config.js atau /api/config di Vercel)
     async function resolveSupabaseCredentials() {
-        // 1. Cek dari window.SUPABASE_CONFIG (file supabase-config.js)
         if (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url && window.SUPABASE_CONFIG.anonKey) {
             return {
                 url: window.SUPABASE_CONFIG.url.trim(),
@@ -91,7 +71,6 @@
             };
         }
 
-        // 2. Cek dari Vercel Serverless Function (/api/config)
         try {
             const res = await fetch('/api/config');
             if (res.ok) {
@@ -104,17 +83,15 @@
                 }
             }
         } catch (e) {
-            // Bukan di environment Vercel atau fetch gagal
         }
 
         return null;
     }
 
-    // Inisialisasi Widget Komentar Online
     async function initComments(config = {}) {
         const {
             containerId = 'dashboard-comments-container',
-            title = '💬 Buku Tamu & Komentar Pengunjung'
+            title = 'Buku Tamu & Komentar Pengunjung'
         } = config;
 
         const container = document.getElementById(containerId);
@@ -126,7 +103,6 @@
         let activeUser = getActiveUserName();
         let commentsList = [];
 
-        // Render struktur utama kolom komentar
         container.innerHTML = `
             <section class="comments-section">
                 <!-- Header Komentar -->
@@ -148,7 +124,7 @@
                         <span class="active-user-dot" id="${containerId}-status-dot"></span>
                         <span>Masuk sebagai: <strong class="active-user-name" id="${containerId}-active-name">${escapeHtml(activeUser)}</strong></span>
                     </div>
-                    <span class="active-user-note" id="${containerId}-status-text">Terhubung ke Database Online Supabase</span>
+                    <span class="active-user-note" id="${containerId}-status-text">Status: Terhubung</span>
                 </div>
 
                 <!-- Alert Kesalahan Global (jika ada) -->
@@ -205,12 +181,10 @@
         const statusDot = document.getElementById(`${containerId}-status-dot`);
         const statusText = document.getElementById(`${containerId}-status-text`);
 
-        // Event listener penghitung karakter pesan
         messageInput.addEventListener('input', function () {
             charCounter.textContent = `${this.value.length} / 500`;
         });
 
-        // Helper Toast Notifikasi
         function showToast(message, type = 'success') {
             toastEl.textContent = message;
             toastEl.className = `comment-toast ${type}`;
@@ -220,7 +194,6 @@
             }, 4000);
         }
 
-        // Helper Alert Kesalahan
         function showError(message) {
             errorAlertEl.textContent = `⚠️ ${message}`;
             errorAlertEl.style.display = 'flex';
@@ -229,8 +202,6 @@
         function hideError() {
             errorAlertEl.style.display = 'none';
         }
-
-        // Inisialisasi Supabase Client
         const creds = await resolveSupabaseCredentials();
 
         if (!creds || !creds.url || !creds.anonKey) {
@@ -263,7 +234,6 @@
             return;
         }
 
-        // Buat Client Supabase Resmi
         try {
             supabaseClient = window.supabase.createClient(creds.url, creds.anonKey);
         } catch (err) {
@@ -271,7 +241,6 @@
             return;
         }
 
-        // Render Daftar Komentar ke DOM (XSS-Safe menggunakan textContent)
         function renderComments(comments) {
             counterEl.textContent = `${comments.length} Komentar`;
 
@@ -291,18 +260,15 @@
                 article.className = 'comment-item';
                 article.id = `comment-${item.id}`;
 
-                // Avatar
                 const avatar = document.createElement('div');
                 avatar.className = 'comment-avatar';
                 avatar.style.background = getAvatarColor(item.name);
                 const initial = item.name ? item.name.trim().charAt(0).toUpperCase() : '?';
                 avatar.textContent = initial;
 
-                // Konten
                 const contentDiv = document.createElement('div');
                 contentDiv.className = 'comment-content';
 
-                // Baris Atas (Nama & Tanggal)
                 const topDiv = document.createElement('div');
                 topDiv.className = 'comment-top';
 
@@ -341,7 +307,6 @@
             });
         }
 
-        // Mengambil Komentar dari Database Supabase (SELECT)
         async function fetchComments() {
             hideError();
             listEl.innerHTML = `
@@ -374,10 +339,8 @@
             }
         }
 
-        // Jalankan fetch pertama kali
         await fetchComments();
 
-        // Aktifkan Realtime Listener (Jika fitur Realtime diaktifkan di Supabase)
         try {
             supabaseClient
                 .channel('public:comments')
@@ -397,14 +360,13 @@
             // Realtime opsional
         }
 
-        // Handler Submit Komentar Baru (INSERT ke Supabase)
+
         formEl.addEventListener('submit', async function (e) {
             e.preventDefault();
 
             const nameValue = nameInput.value.trim();
             const messageValue = messageInput.value.trim();
 
-            // Validasi Input Frontend
             if (!nameValue) {
                 showToast('Nama pengunjung tidak boleh kosong.', 'error');
                 nameInput.focus();
@@ -426,10 +388,8 @@
                 return;
             }
 
-            // Simpan nama pengunjung ke sessionStorage untuk kenyamanan sesi berikutnya
             sessionStorage.setItem('namaPengunjung', nameValue);
 
-            // Indikator Loading Pengiriman
             submitBtn.disabled = true;
             submitBtn.innerHTML = `
                 <span class="spinner-small"></span>
@@ -451,13 +411,12 @@
                     throw error;
                 }
 
-                showToast('✅ Komentar berhasil dikirim dan tersimpan di database online!', 'success');
+                showToast('Komentar berhasil dikirim dan tersimpan di database online!', 'success');
 
-                // Reset isi form
                 messageInput.value = '';
                 charCounter.textContent = '0 / 500';
 
-                // Tambahkan langsung ke list jika realtime belum sempat merespons
+
                 if (data && data.length > 0) {
                     const insertedItem = data[0];
                     if (!commentsList.some(c => c.id === insertedItem.id)) {
@@ -465,7 +424,7 @@
                         renderComments(commentsList);
                     }
                 } else {
-                    // Refetch manual
+
                     await fetchComments();
                 }
 
@@ -473,7 +432,7 @@
                 console.error('Error inserting comment to Supabase:', err);
                 showToast(`❌ Gagal mengirim komentar: ${err.message || 'Periksa izin RLS Supabase'}`, 'error');
             } finally {
-                // Pulihkan tombol submit
+
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -486,7 +445,6 @@
         });
     }
 
-    // Auto-Init: Otomatis aktif saat DOM Dashboard selesai dimuat
     document.addEventListener('DOMContentLoaded', function () {
         if (document.getElementById('dashboard-comments-container')) {
             initComments({

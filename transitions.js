@@ -1,19 +1,68 @@
-
 (function () {
-    // 1. Pulihkan halaman jika pengguna menekan tombol Back di browser
-    window.addEventListener('pageshow', function (event) {
+    document.documentElement.classList.add('js-reveal-ready');
+
+    window.addEventListener('pageshow', function () {
         document.body.classList.remove('is-leaving');
     });
 
-    // 2. Intersepsi Navigasi Link untuk Transisi Halus (Page Transition)
+    function initScrollReveal() {
+        const revealEls = document.querySelectorAll('.reveal-on-scroll');
+        if (!revealEls.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            revealEls.forEach(function (el) {
+                el.classList.add('is-visible');
+            });
+            return;
+        }
+
+        function revealElement(el) {
+            const delay = el.getAttribute('data-reveal-delay');
+            if (delay) {
+                el.style.transitionDelay = delay;
+            }
+            el.classList.add('is-visible');
+            const delayMs = delay ? parseFloat(delay) * 1000 : 0;
+            setTimeout(function () {
+                el.style.transitionDelay = '';
+            }, delayMs + 650);
+        }
+
+        const observer = new IntersectionObserver(
+            function (entries, obs) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        revealElement(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.08,
+                rootMargin: '0px 0px -24px 0px'
+            }
+        );
+
+        revealEls.forEach(function (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.95) {
+                requestAnimationFrame(function () {
+                    revealElement(el);
+                });
+            } else {
+                observer.observe(el);
+            }
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
-        // Deteksi semua link internal
+        initScrollReveal();
+
         const links = document.querySelectorAll('a[href]');
         links.forEach(function (link) {
             link.addEventListener('click', function (e) {
                 const href = link.getAttribute('href');
 
-                // Lewati link eksternal, anchor kosong, target _blank, atau kombinasi tombol modifikasi
                 if (
                     !href ||
                     href.startsWith('#') ||
@@ -32,23 +81,20 @@
 
                 e.preventDefault();
 
-                // Jika menuju dashboard.html dan kita punya nama tersimpan, teruskan nama
                 let targetUrl = href;
                 const savedName = sessionStorage.getItem('namaPengunjung');
                 if (href === 'dashboard.html' && savedName && !href.includes('nama=')) {
                     targetUrl = 'dashboard.html?nama=' + encodeURIComponent(savedName);
                 }
 
-                // Berikan efek keluar (fade out / smooth slide) yang halus
                 document.body.classList.add('is-leaving');
 
                 setTimeout(function () {
                     window.location.href = targetUrl;
-                }, 280);
+                }, 220);
             });
         });
 
-        // 3. Khusus Halaman Login: Efek Animasi Tombol & Transisi Masuk Dashboard
         const loginForm = document.getElementById('loginForm');
         if (loginForm) {
             loginForm.addEventListener('submit', function (e) {
@@ -63,24 +109,21 @@
                     sessionStorage.setItem('custom1Pengunjung', customInput.value.trim());
                 }
 
-                // Efek animasi pada tombol & form saat masuk
                 if (btnSubmit) {
                     btnSubmit.innerHTML = '✨ Membuka Dashboard...';
                     btnSubmit.style.transform = 'scale(0.98)';
                     btnSubmit.style.opacity = '0.9';
                 }
 
-                // Haluskan transisi perpindahan halaman
                 e.preventDefault();
                 document.body.classList.add('is-leaving');
 
                 setTimeout(function () {
                     loginForm.submit();
-                }, 350);
+                }, 280);
             });
         }
 
-        // 4. Khusus Halaman Dashboard: Tampilkan nama dari URL atau SessionStorage
         const namaPengunjungEl = document.getElementById('namaPengunjung');
         if (namaPengunjungEl) {
             const urlParams = new URLSearchParams(window.location.search);

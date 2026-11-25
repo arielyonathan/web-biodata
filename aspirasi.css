@@ -19,12 +19,9 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
+    min-height: 100dvh;
 
-    background-image: var(--bg-image);
-    background-position: center;
-    background-size: cover;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
+    background: transparent;
 
     font-family: 'Montserrat', sans-serif;
     font-weight: 400;
@@ -251,7 +248,7 @@ a {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
     gap: 16px;
 }
 
@@ -399,7 +396,7 @@ a {
 /* Footer */
 .about-footer {
     text-align: center;
-    padding: 25px 20px;
+    padding: 25px 20px calc(25px + env(safe-area-inset-bottom));
     font-size: 14px;
     color: #cbd5e1;
     text-shadow: 0 0 6px black;
