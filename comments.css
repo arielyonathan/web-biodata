@@ -10,7 +10,7 @@
     color: #ffffff;
     box-sizing: border-box;
     text-align: left;
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: fadeInUp 0.9s cubic-bezier(0.19, 1, 0.22, 1) 0.3s backwards;
 }
 
 .comments-header {
@@ -146,7 +146,7 @@
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-    color: white;
+    color: grey;
 }
 
 .form-field select option {

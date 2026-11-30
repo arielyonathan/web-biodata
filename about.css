@@ -58,7 +58,7 @@ a {
     cursor: pointer;
     transition: 0.25s ease;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    animation: fadeInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: fadeInLeft 0.75s cubic-bezier(0.19, 1, 0.22, 1) backwards;
 }
 
 .btn-back:hover {
@@ -97,7 +97,7 @@ a {
     margin-bottom: 14px;
     letter-spacing: 0.05em;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+    animation: scaleIn 0.75s cubic-bezier(0.19, 1, 0.22, 1) 0.1s backwards;
 }
 
 .page-title {
@@ -107,7 +107,7 @@ a {
     color: var(--color-white);
     text-shadow: 0 0 10px black;
     line-height: 1.25;
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.18s backwards;
 }
 
 .page-subtitle {
@@ -117,7 +117,7 @@ a {
     text-shadow: 0 0 8px black;
     max-width: 600px;
     margin: 0 auto;
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.26s backwards;
 }
 
 .profile-showcase-section {
@@ -132,7 +132,7 @@ a {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    animation: fadeInLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;
+    animation: fadeInLeft 0.9s cubic-bezier(0.19, 1, 0.22, 1) 0.3s backwards;
 }
 
 .photo-frame {
@@ -144,8 +144,8 @@ a {
     overflow: hidden;
     background: rgba(18, 24, 32, 0.7);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
-    transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    animation: photoPopIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards, gentleFloat 5s ease-in-out 0.8s infinite;
+    transition: 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+    animation: photoPopIn 0.95s cubic-bezier(0.19, 1, 0.22, 1) forwards, gentleFloat 5s ease-in-out 0.95s infinite;
 }
 
 .photo-frame:hover {
@@ -174,7 +174,7 @@ a {
     border-radius: 12px;
     padding: 26px 24px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    animation: fadeInRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+    animation: fadeInRight 0.9s cubic-bezier(0.19, 1, 0.22, 1) 0.35s backwards;
 }
 
 .section-title {
@@ -232,7 +232,7 @@ a {
 
 .motto-section {
     width: 100%;
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.38s backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.42s backwards;
 }
 
 .motto-box {
@@ -278,7 +278,7 @@ a {
     border-radius: 12px;
     padding: 26px 24px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.46s backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.5s backwards;
 }
 
 .story-content p {
@@ -305,7 +305,7 @@ a {
     border-radius: 12px;
     padding: 26px 24px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.54s backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.58s backwards;
 }
 
 .interests-grid {

@@ -91,7 +91,7 @@
     async function initComments(config = {}) {
         const {
             containerId = 'dashboard-comments-container',
-            title = 'Buku Tamu & Komentar Pengunjung'
+            title = 'S'
         } = config;
 
         const container = document.getElementById(containerId);
@@ -105,7 +105,6 @@
 
         container.innerHTML = `
             <section class="comments-section">
-                <!-- Header Komentar -->
                 <div class="comments-header">
                     <div class="comments-title-wrap">
                         <span class="comments-icon">
@@ -113,27 +112,23 @@
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </span>
-                        <h2 class="comments-title">${escapeHtml(title)}</h2>
+                        <h2 class="comments-title">KOMENTAR</h2>
                     </div>
                     <span class="comments-counter" id="${containerId}-counter">Memuat...</span>
                 </div>
 
-                <!-- Info Pengguna Aktif & Status Database -->
                 <div class="active-user-badge">
                     <div class="active-user-info">
                         <span class="active-user-dot" id="${containerId}-status-dot"></span>
-                        <span>Masuk sebagai: <strong class="active-user-name" id="${containerId}-active-name">${escapeHtml(activeUser)}</strong></span>
+                        <span>Nama Pengunjung: <strong class="active-user-name" id="${containerId}-active-name">${escapeHtml(activeUser)}</strong></span>
                     </div>
                     <span class="active-user-note" id="${containerId}-status-text">Status: Terhubung</span>
                 </div>
 
-                <!-- Alert Kesalahan Global (jika ada) -->
                 <div class="comment-error-alert" id="${containerId}-error-alert" style="display: none;"></div>
 
-                <!-- Toast Notifikasi (Sukses / Error) -->
                 <div class="comment-toast" id="${containerId}-toast"></div>
 
-                <!-- Formulir Tambah Komentar -->
                 <form class="comment-form" id="${containerId}-form">
                     <div class="form-row">
                         <div class="form-field">
@@ -144,7 +139,7 @@
 
                     <div class="form-field">
                         <label for="${containerId}-input-message">Isi Pesan / Komentar (Maks. 500 Karakter)</label>
-                        <textarea id="${containerId}-input-message" placeholder="Tinggalkan pesan hangat, kesan, atau komentar kamu di sini..." required minlength="2" maxlength="500"></textarea>
+                        <textarea id="${containerId}-input-message" placeholder="berikan komentar apapun" required minlength="2" maxlength="500"></textarea>
                         <div class="char-counter" id="${containerId}-char-counter">0 / 500</div>
                     </div>
 
@@ -159,7 +154,6 @@
                     </div>
                 </form>
 
-                <!-- Daftar Komentar (Akan dirender dinamis) -->
                 <div class="comments-list" id="${containerId}-list">
                     <div class="comments-loading">
                         <div class="spinner"></div>
@@ -277,7 +271,7 @@
 
                 const authorSpan = document.createElement('span');
                 authorSpan.className = 'comment-author';
-                authorSpan.textContent = item.name || 'Pengunjung'; // 100% XSS Safe
+                authorSpan.textContent = item.name || 'Pengunjung';
 
                 authorWrap.appendChild(authorSpan);
 
@@ -292,10 +286,9 @@
                 topDiv.appendChild(authorWrap);
                 topDiv.appendChild(metaDiv);
 
-                // Teks Komentar
                 const messageP = document.createElement('p');
                 messageP.className = 'comment-text';
-                messageP.textContent = item.message; // 100% XSS Safe
+                messageP.textContent = item.message;
 
                 contentDiv.appendChild(topDiv);
                 contentDiv.appendChild(messageP);
@@ -357,7 +350,6 @@
                 )
                 .subscribe();
         } catch (e) {
-            // Realtime opsional
         }
 
 

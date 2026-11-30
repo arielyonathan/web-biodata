@@ -25,7 +25,7 @@
             const delayMs = delay ? parseFloat(delay) * 1000 : 0;
             setTimeout(function () {
                 el.style.transitionDelay = '';
-            }, delayMs + 650);
+            }, delayMs + 950);
         }
 
         const observer = new IntersectionObserver(
@@ -91,7 +91,7 @@
 
                 setTimeout(function () {
                     window.location.href = targetUrl;
-                }, 180);
+                }, 380);
             });
         });
 
@@ -120,7 +120,7 @@
 
                 setTimeout(function () {
                     loginForm.submit();
-                }, 200);
+                }, 380);
             });
         }
 

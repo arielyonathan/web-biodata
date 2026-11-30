@@ -60,7 +60,7 @@ a {
         transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    animation: fadeInLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: fadeInLeft 0.75s cubic-bezier(0.19, 1, 0.22, 1) backwards;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -95,7 +95,7 @@ a {
     border-radius: 16px;
     padding: 32px 24px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) backwards;
 }
 
 .badge {
@@ -112,7 +112,7 @@ a {
     margin-bottom: 14px;
     text-shadow: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.06s backwards;
+    animation: scaleIn 0.75s cubic-bezier(0.19, 1, 0.22, 1) 0.1s backwards;
 }
 
 .page-title {
@@ -123,7 +123,7 @@ a {
     text-shadow: 0 0 12px black;
     letter-spacing: -0.4px;
     line-height: 1.25;
-    animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.18s backwards;
 }
 
 .page-subtitle {
@@ -133,7 +133,7 @@ a {
     margin: 0 auto;
     line-height: 1.65;
     text-shadow: 0 0 8px black;
-    animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.26s backwards;
 }
 
 .materi-choices-grid {
@@ -157,15 +157,15 @@ a {
         transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    animation: scaleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: scaleIn 0.85s cubic-bezier(0.19, 1, 0.22, 1) backwards;
 }
 
 #cardMateri1 {
-    animation-delay: 0.22s;
+    animation-delay: 0.28s;
 }
 
 #cardMateri2 {
-    animation-delay: 0.3s;
+    animation-delay: 0.38s;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -321,7 +321,7 @@ a {
     border-radius: 16px;
     padding: 30px 28px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.26s backwards;
+    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.36s backwards;
     display: flex;
     flex-direction: column;
     gap: 18px;
