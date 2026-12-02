@@ -232,7 +232,6 @@ a {
 
 .motto-section {
     width: 100%;
-    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.42s backwards;
 }
 
 .motto-box {
@@ -278,7 +277,6 @@ a {
     border-radius: 12px;
     padding: 26px 24px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.5s backwards;
 }
 
 .story-content p {
@@ -305,7 +303,6 @@ a {
     border-radius: 12px;
     padding: 26px 24px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.58s backwards;
 }
 
 .interests-grid {

@@ -180,22 +180,6 @@ a {
     animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.28s backwards;
 }
 
-.achievement-card:nth-child(2) {
-    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.38s backwards;
-}
-
-.achievement-card:nth-child(3) {
-    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.48s backwards;
-}
-
-.achievement-card:nth-child(4) {
-    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.58s backwards;
-}
-
-.achievement-card:nth-child(5) {
-    animation: fadeInUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.68s backwards;
-}
-
 .achievement-photo-wrapper {
     display: flex;
     flex-direction: column;

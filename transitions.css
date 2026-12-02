@@ -8,6 +8,7 @@ html {
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     overflow-x: clip;
@@ -41,15 +42,15 @@ body {
     overflow-x: clip;
 }
 
-body > header,
-body > main,
-body > footer {
+body>header,
+body>main,
+body>footer {
     animation: pageContentEnter 0.72s cubic-bezier(0.19, 1, 0.22, 1) backwards;
 }
 
-body.is-leaving > header,
-body.is-leaving > main,
-body.is-leaving > footer {
+body.is-leaving>header,
+body.is-leaving>main,
+body.is-leaving>footer {
     animation: pageContentExit 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
     pointer-events: none;
 }
@@ -151,6 +152,7 @@ body.is-leaving > footer {
 }
 
 @keyframes gentleFloat {
+
     0%,
     100% {
         transform: translate3d(0, 0, 0);
@@ -162,6 +164,7 @@ body.is-leaving > footer {
 }
 
 @keyframes pulseGlow {
+
     0%,
     100% {
         box-shadow: 0 0 15px rgba(255, 255, 255, 0.2), 0 10px 30px rgba(0, 0, 0, 0.7);
@@ -173,6 +176,7 @@ body.is-leaving > footer {
 }
 
 @keyframes nameShimmer {
+
     0%,
     100% {
         text-shadow: 0 0 8px rgba(255, 250, 245, 0.8), 0 0 16px rgba(255, 255, 255, 0.4);
@@ -183,27 +187,31 @@ body.is-leaving > footer {
     }
 }
 
-html.js-reveal-ready .reveal-on-scroll {
+html.js-reveal-ready .reveal-on-scroll:not(.reveal-done) {
     opacity: 0;
-    transform: translate3d(0, 22px, 0);
+    transform: translate3d(0, 48px, 0) scale(0.97);
     transition:
-        opacity 0.9s cubic-bezier(0.19, 1, 0.22, 1),
-        transform 0.9s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 1.65s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        transform 1.65s cubic-bezier(0.25, 0.46, 0.45, 0.94),
         border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
 }
 
-html.js-reveal-ready .reveal-on-scroll.is-visible {
+html.js-reveal-ready .reveal-on-scroll.is-visible:not(.reveal-done) {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body > header,
-    body > main,
-    body > footer {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body>header,
+    body>main,
+    body>footer {
         opacity: 1 !important;
         animation: none !important;
         transform: none !important;

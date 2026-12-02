@@ -104,7 +104,7 @@
         let commentsList = [];
 
         container.innerHTML = `
-            <section class="comments-section">
+            <section class="comments-section reveal-on-scroll">
                 <div class="comments-header">
                     <div class="comments-title-wrap">
                         <span class="comments-icon">
@@ -162,6 +162,10 @@
                 </div>
             </section>
         `;
+
+        if (typeof window.initScrollReveal === 'function') {
+            window.initScrollReveal();
+        }
 
         const listEl = document.getElementById(`${containerId}-list`);
         const counterEl = document.getElementById(`${containerId}-counter`);

@@ -10,7 +10,6 @@
     color: #ffffff;
     box-sizing: border-box;
     text-align: left;
-    animation: fadeInUp 0.9s cubic-bezier(0.19, 1, 0.22, 1) 0.3s backwards;
 }
 
 .comments-header {
